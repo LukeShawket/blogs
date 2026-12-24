@@ -2,54 +2,51 @@
 title: "About This Website"
 slug: "portfolio-web-development-next.js"
 date: "2026-09-14"
-description: "When, why, how this site was made?"
+description: "How a basic HTML page turned into this site, and what it runs on now."
 tags: ["Web Development", "Portfolio", "Next.js"]
 published: true
 ---
 
+*Rewritten in December 2026, because the site changed so much that the old version of this post was describing a different website.*
 
-Making websites wasn't really my thing. But while working on my portfolio back in 2024, a friend showed me his personal website. I thought it was super cool. After looking into it, I realized I could build my own digital space to drop my projects, resume, and whatever else I wanted. 
+Making websites wasn't really my thing. Then in 2024, while I was working on my portfolio, a friend showed me his personal website and I thought it was super cool. I looked into it and realized I could have one too, a place to drop my projects, my resume and whatever else I wanted.
 
-I started by building a basic static HTML page, picking up HTML and CSS along the way. Once it was ready, I bought a domain through Namecheap and hosted it on GitHub Pages. 
+## The HTML days
 
-Like with most things in my life, I have this annoying habit of comparing my work to everyone else's (I know it's bad, but hear me out). Looking at other developers' sites, mine felt way too basic. So I decided to upgrade it and build a proper multi-page static site. 
+The first version was one basic HTML page. I picked up HTML and CSS as I went, bought a domain on Namecheap and hosted the page on GitHub Pages.
 
-After that was done, I took a break. Coming back to it later, though, I noticed a couple of things: it felt pretty slow, and having URLs that showed file extensions like `index.html` looked outdated and threw me off. 
+I have an annoying habit of comparing my work to everyone else's. Next to other developers' sites, mine looked way too basic, so I turned it into a proper static site with several pages. Then I took a break.
 
-That’s when I ran into Next.js. The problem was, I didn't actually know JavaScript yet. Since my main goal was just to have a cool site, I figured I'd let AI generate the Next.js code for me. That turned out to be super frustrating. Every time a bug popped up, getting the AI to fix it was a nightmare unless I gave it full context over my entire dev environment. 
+When I came back, it felt slow, and the `index.html` in the URLs bothered me more than it should have.
 
-Eventually, I gave up on relying on AI and just learned JavaScript and Next.js myself. 
+## Learning Next.js the hard way
 
-People say comparing yourself to others is bad, but in my case, it actually worked out. It forced me to level up, and now I know way more about web development than I did two years ago. 
+That's when I ran into Next.js. One small problem: I didn't know JavaScript. I just wanted a cool site, so I let AI write the code for me.
 
-Enough said—here is everything I used to build this site:
+It was super frustrating. Every time a bug popped up, getting the AI to fix it was a nightmare unless I explained my entire setup first. Eventually I gave up and learned JavaScript and Next.js myself.
 
----
+People say comparing yourself to others is bad, but in my case it worked out. I know way more about web development now than I did two years ago.
 
-## Tech Stack & Tools
+## Then AI came back
 
-* **Framework:** [Next.js](https://nextjs.org/) (App Router & React Server Components)
-* **Languages:** TypeScript & JavaScript
-* **Styling:** Tailwind CSS with custom CSS variables for themes
-* **Theme System:** `next-themes` (Light, Dark, and System modes)
-* **Typography:** Geist Sans & Geist Mono
-* **Content & Data:** MDX parsed with `gray-matter`, fetched directly from GitHub via the REST API
-* **Hosting:** Vercel (Frontend), GitHub Pages & Repos (Data/Media), Namecheap (DNS)
+This December I redesigned the site, and yes, I used AI again. Claude wrote most of the new code. The difference is that this time I know JavaScript and Next.js.
 
----
+The old light theme was a creamy, yellowish color that I ended up not liking. So the site went green, like old printer paper. That lasted about an hour and a half. Now it's a light grey, or charcoal if you use dark mode.
 
-## Colors & Styling Choices
+Most of the boxes, badges and big titles are gone too. What's left is mostly text, which makes sense for a place where I write. There's also a new [products page](https://lukeshawket.com/products) for finished things you can actually use, like [Retlik](https://lukeshawket.com/blogs/retlik-first-release).
 
-I wanted the site to feel distinct rather than standard pure black and white, so I picked a warm, high-contrast palette paired with emerald accents:
+The menu got a little silly too. Click through a few pages and watch the highlight stretch like jelly.
 
-* **Light Mode:** Warm, creamy mocha background (`#F5E8D8`) with dark slate text (`#1C1C1C`).
-* **Dark Mode:** Deep slate dark background (`#1C1C1C`) with creamy mocha text (`#F5E8D8`).
-* **Accents:** Emerald green (`#10b981`) for text highlights, hover states, status badges, and custom selection highlights.
+## What it runs on
 
----
+* **Framework:** [Next.js](https://nextjs.org/) with TypeScript
+* **Styling:** Tailwind CSS, with `next-themes` for light and dark mode
+* **Fonts:** Literata for reading, Geist Mono for code and small details
+* **Colors:** `#F2F3F4` and `#2A2D31` in light mode, `#1E1F21` and `#DCDEE0` in dark mode
+* **Hosting:** Vercel, with the domain still on Namecheap
 
-## Layout & Design Details
+There's no database or admin page for the blog. Every post is an MDX file in a [GitHub repo](https://github.com/LukeShawket/blogs). I push a file, and the site picks it up within a few minutes.
 
-* **Monospace Hints:** Geist Mono is used for dates, tags, repository metrics, and status badges to give the UI a subtle developer/terminal aesthetic.
-* **Glassmorphism:** Subdued borders (`border-[var(--foreground)]/10`) paired with backdrop blurs (`backdrop-blur-md`) on cards for a clean, layered feel.
-* **Layout Stability:** Sticky Flexbox architecture ensures the footer stays pinned to the bottom, paired with strict horizontal overflow containment so mobile scrolling stays smooth.
+The [code for the site](https://github.com/LukeShawket/luke-shawket-dev) is public too, if you want to look around or borrow something.
+
+Will I redesign it again? Knowing me, probably. Peace out!
