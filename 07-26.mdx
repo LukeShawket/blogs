@@ -1,0 +1,78 @@
+---
+title: "Leap Lad is getting a second life"
+slug: "leap-lad-update"
+date: "2026-12-29"
+description: "I went back to a game I put aside right before the finish line. Here's what's new, and where it's going."
+tags: ["Game Development", "Leap Lad", "Godot"]
+published: true
+---
+
+Leap Lad is a small jumping game I almost finished once. The levels were done, the jumping felt good, and then I reached the polishing phase and put it aside. Classic.
+
+This December I went back to it.
+
+The idea is simple: hold, drag back, let go, and climb. If you miss, you fall. You can probably guess how the rest goes.
+
+<img src="/images/07-26-1.png" alt="Aiming a jump in the village level of Leap Lad, with a windmill in the background" />
+
+I kept my level layouts and the drag-and-jump. Almost everything around them changed.
+
+## A world that moves
+
+My old backgrounds were boring and empty. It looked like a cheap mobile game, and I knew it. Now every area is built from flat layers with parallax scrolling: the far ones barely move, the near ones move a lot, both when you climb and when you go left or right. The windmill turns, and sparrows sit on the ledges until you land next to them.
+
+There's also a day and night cycle. One full day takes four minutes. Each area has its own color palette for dawn, day, dusk and night, and the game interpolates between them. The clock is a global autoload in Godot, so it keeps running in the menus and through scene reloads.
+
+<img src="/images/07-26-2.png" alt="The same village by day and by night" />
+
+## More ways to fall
+
+The ice platforms crack from the exact spot where you land, which is done in a fragment shader. Black holes swallow you and spit you out somewhere else, and a screen-space distortion shader bends the background around them like a lens. Near the top, something starts hunting you. It goes through walls and speeds up if you get too far ahead.
+
+<img src="/images/07-26-3.png" alt="A black hole waiting in the ruins level" />
+
+There are three modes now:
+
+- **Easy** draws the first part of your trajectory, up to the highest point.
+- **Normal** only gives you an arrow for direction and power.
+- **Impossible** makes the power oscillate between weak and full, so you have to time the release.
+
+You can also play in landscape or with a controller. The original was portrait and touch only.
+
+## Space got the biggest change
+
+If you make it to the top, you leave the planet. Space used to run on ready-made shaders. Now it has four stages with their own parallax backgrounds: home, a ringed giant, a field of drifting stones and a ship graveyard. The planets are animated in shaders, with ordered dithering to keep them looking like pixel art.
+
+Some rocks crumble or explode when you land on them, and the pieces are real rigid bodies that bounce off the platforms, each other and you. The satellite and the flying saucer hover on simulated springs, so they dip and tilt under your weight.
+
+<img src="/images/07-26-4.png" alt="The four places in space: home, the ringed giant, the drifting stones and the ship graveyard" />
+
+My favorite part is the clouds on both sides. When you fly into one edge, you come out of the other, and the clouds react to you. Each side is made of rows of circles, and every circle is a damped spring. It gets pulled back to its home position, and it also pulls on its neighbors, so one push travels along the whole cloud. The core of it is this, for every circle on every physics tick:
+
+```gdscript
+var pull := -puff.off * PULL_HOME + ((before + after) * 0.5 - puff.off) * TUG
+puff.vel += pull * delta
+puff.vel *= exp(-DRAG * delta)
+puff.off += puff.vel * delta
+```
+
+`off` is how far the circle is from home, and `before` and `after` are the offsets of its two neighbors. The exponential damping makes it settle instead of wobbling forever. No animation frames at all.
+
+<img src="/images/07-26-5.png" alt="Three frames of the character flying into the cloud and the cloud moving" />
+
+## Why bother, in a market this crowded?
+
+I think about this a lot. The stores are flooded with games, and most of them disappear without anyone noticing. It's hard for a small game to stand out.
+
+But I've been making games for about five years, and I still haven't built a name for myself. I think that matters more now than ever. When there's too much to choose from, people stick with developers they already trust. And nobody is going to trust me because of a game I almost finished.
+
+So here's the plan:
+
+1. **Finish it.** The last part of space still isn't as hard as an ending should be, and it all needs more testing on real phones.
+2. **Release it on Android first**, then bring it to other platforms if it takes off.
+3. **Show how it works.** I'm going to make short videos about what's behind the game, starting with the spring physics in those clouds. Explaining something is also the best way I know to really learn it.
+4. **Keep going.** One small finished game won't make me a known developer, but it's a start.
+
+No release date yet. I'd rather not promise one and then write another post explaining why I missed it.
+
+If you want to know when it's out, you can subscribe on the [home page](https://lukeshawket.com).
